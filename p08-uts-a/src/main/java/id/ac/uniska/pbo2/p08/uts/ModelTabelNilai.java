@@ -1,3 +1,6 @@
+/*Azahari Faisal
+2410010565*/
+
 package id.ac.uniska.pbo2.p08.uts;
 
 import java.util.ArrayList;
@@ -64,5 +67,3 @@ public class ModelTabelNilai extends AbstractTableModel {
 }
 
 
-/*Azahari Faisal
-2410010565*/

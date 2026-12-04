@@ -1,3 +1,8 @@
+/*Azahari Faisal
+2410010565
+*/
+
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
@@ -15,7 +20,5 @@ public class P08UtsA {
     }
 }
 
-/*Azahari Faisal
-2410010565
-*/
+
 

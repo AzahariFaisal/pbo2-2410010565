@@ -1,3 +1,7 @@
+/*Azahari Faisal
+2410010565
+*/
+
 
 package id.ac.uniska.pbo2.p08.uts;
 
@@ -21,6 +25,10 @@ public class NilaiMahasiswa {
     public double hitungNilaiAkhir() {
         return (tugas * 0.30) + (uts * 0.30) + (uas * 0.40);
     }
+    
+    public double getNilaiAkhir() {
+    return hitungNilaiAkhir();
+}
 
     public String hitungHurufMutu() {
         double nilai = hitungNilaiAkhir();
@@ -41,6 +49,4 @@ public class NilaiMahasiswa {
     public double getUas() { return uas; }
 }
 
-/*Azahari Faisal
-2410010565
-*/
+
