@@ -43,13 +43,13 @@ public class GaleriLayout extends javax.swing.JFrame {
         northBotton = new javax.swing.JButton();
         southBotton = new javax.swing.JButton();
         flowPanel = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
+        baruButton = new javax.swing.JButton();
+        bukaButton = new javax.swing.JButton();
+        simpanGaleriButton = new javax.swing.JButton();
+        simpanSebagaiButton = new javax.swing.JButton();
+        cetakButton = new javax.swing.JButton();
+        bagikanButton = new javax.swing.JButton();
+        keluarButton = new javax.swing.JButton();
         gridPanel = new javax.swing.JPanel();
         angka1Button = new javax.swing.JButton();
         angka2Button = new javax.swing.JButton();
@@ -61,13 +61,13 @@ public class GaleriLayout extends javax.swing.JFrame {
         angka8Button = new javax.swing.JButton();
         angka9Button = new javax.swing.JButton();
         boxPanel = new javax.swing.JPanel();
-        jButton17 = new javax.swing.JButton();
-        jButton18 = new javax.swing.JButton();
-        jButton19 = new javax.swing.JButton();
-        jButton20 = new javax.swing.JButton();
+        dashboardButton = new javax.swing.JButton();
+        dataMahasiswaButton = new javax.swing.JButton();
+        dataMataKuliahButton = new javax.swing.JButton();
+        laporanButton = new javax.swing.JButton();
         gabunganPanel = new javax.swing.JPanel();
         catatanJudulLabel = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        catatanScrollPane = new javax.swing.JScrollPane();
         catatanTextArea = new javax.swing.JTextArea();
         hariPanel = new javax.swing.JPanel();
         seninButton = new javax.swing.JButton();
@@ -103,27 +103,27 @@ public class GaleriLayout extends javax.swing.JFrame {
         flowPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
         flowPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 8));
 
-        jButton1.setText("Baru");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        flowPanel.add(jButton1);
+        baruButton.setText("Baru");
+        baruButton.addActionListener(this::baruButtonActionPerformed);
+        flowPanel.add(baruButton);
 
-        jButton2.setText("Buka");
-        flowPanel.add(jButton2);
+        bukaButton.setText("Buka");
+        flowPanel.add(bukaButton);
 
-        jButton3.setText("Simpan");
-        flowPanel.add(jButton3);
+        simpanGaleriButton.setText("Simpan");
+        flowPanel.add(simpanGaleriButton);
 
-        jButton4.setText("Simpan Sebagai");
-        flowPanel.add(jButton4);
+        simpanSebagaiButton.setText("Simpan Sebagai");
+        flowPanel.add(simpanSebagaiButton);
 
-        jButton5.setText("Cetak");
-        flowPanel.add(jButton5);
+        cetakButton.setText("Cetak");
+        flowPanel.add(cetakButton);
 
-        jButton6.setText("Bagikan");
-        flowPanel.add(jButton6);
+        bagikanButton.setText("Bagikan");
+        flowPanel.add(bagikanButton);
 
-        jButton7.setText("Keluar");
-        flowPanel.add(jButton7);
+        keluarButton.setText("Keluar");
+        flowPanel.add(keluarButton);
 
         layoutTab.addTab("FlowLayout", flowPanel);
 
@@ -163,17 +163,17 @@ public class GaleriLayout extends javax.swing.JFrame {
         boxPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
         boxPanel.setLayout(new javax.swing.BoxLayout(boxPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        jButton17.setText("Dashboard");
-        boxPanel.add(jButton17);
+        dashboardButton.setText("Dashboard");
+        boxPanel.add(dashboardButton);
 
-        jButton18.setText("Data Mahasiswa");
-        boxPanel.add(jButton18);
+        dataMahasiswaButton.setText("Data Mahasiswa");
+        boxPanel.add(dataMahasiswaButton);
 
-        jButton19.setText("Data Mata Kuliah");
-        boxPanel.add(jButton19);
+        dataMataKuliahButton.setText("Data Mata Kuliah");
+        boxPanel.add(dataMataKuliahButton);
 
-        jButton20.setText("Laporan");
-        boxPanel.add(jButton20);
+        laporanButton.setText("Laporan");
+        boxPanel.add(laporanButton);
 
         layoutTab.addTab("BoxLayout", boxPanel);
 
@@ -185,9 +185,9 @@ public class GaleriLayout extends javax.swing.JFrame {
 
         catatanTextArea.setColumns(20);
         catatanTextArea.setRows(5);
-        jScrollPane1.setViewportView(catatanTextArea);
+        catatanScrollPane.setViewportView(catatanTextArea);
 
-        gabunganPanel.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+        gabunganPanel.add(catatanScrollPane, java.awt.BorderLayout.CENTER);
 
         hariPanel.setLayout(new javax.swing.BoxLayout(hariPanel, javax.swing.BoxLayout.Y_AXIS));
 
@@ -224,9 +224,9 @@ public class GaleriLayout extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_westButtonActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void baruButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_baruButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_baruButtonActionPerformed
 
     private void rabuBottonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rabuBottonActionPerformed
         // TODO add your handling code here:
@@ -241,7 +241,6 @@ public class GaleriLayout extends javax.swing.JFrame {
      */
     public static void main(String args[]) {
         FlatLightLaf.setup();
-        java.awt.EventQueue.invokeLater(() -> new GaleriLayout().setVisible(true));
         java.awt.EventQueue.invokeLater(() -> new GaleriLayout().setVisible(true));
     }
 
@@ -267,18 +266,18 @@ public class GaleriLayout extends javax.swing.JFrame {
     private javax.swing.JPanel gridPanel;
     private javax.swing.JButton hapusButton;
     private javax.swing.JPanel hariPanel;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton17;
-    private javax.swing.JButton jButton18;
-    private javax.swing.JButton jButton19;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton20;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton baruButton;
+    private javax.swing.JButton dashboardButton;
+    private javax.swing.JButton dataMahasiswaButton;
+    private javax.swing.JButton dataMataKuliahButton;
+    private javax.swing.JButton bukaButton;
+    private javax.swing.JButton laporanButton;
+    private javax.swing.JButton simpanGaleriButton;
+    private javax.swing.JButton simpanSebagaiButton;
+    private javax.swing.JButton cetakButton;
+    private javax.swing.JButton bagikanButton;
+    private javax.swing.JButton keluarButton;
+    private javax.swing.JScrollPane catatanScrollPane;
     private javax.swing.JTabbedPane layoutTab;
     private javax.swing.JButton northBotton;
     private javax.swing.JButton rabuBotton;

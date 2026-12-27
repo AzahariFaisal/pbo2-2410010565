@@ -18,15 +18,15 @@ public class FormBiodata extends javax.swing.JFrame {
     public FormBiodata() {
         initComponents();
         judulLabel.putClientProperty("FlatLaf.styleClass", "h2");
-        keteranganLabel.putClientProperty("FlatLaf.style", "foreground: $Label.disabledForeground");
+        dataDiriLabel.putClientProperty("FlatLaf.styleClass", "h4");
+        kontakLabel.putClientProperty("FlatLaf.styleClass", "h4");
+        semesterSpinner.setModel(new javax.swing.SpinnerNumberModel(1, 1, 14, 1));
         emailField.putClientProperty("JTextField.placeholderText", "nama@contoh.com");
         teleponField.putClientProperty("JTextField.placeholderText", "08xxxxxxxxxx");
-
-getRootPane().setDefaultButton(simpanButton);
-
-pack();
-setMinimumSize(getSize());
-setLocationRelativeTo(null);
+        getRootPane().setDefaultButton(simpanButton);
+        pack();
+        setMinimumSize(getSize());
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -39,47 +39,228 @@ setLocationRelativeTo(null);
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
+        jenisKelaminGroup = new javax.swing.ButtonGroup();
         headerPanel = new javax.swing.JPanel();
         judulLabel = new javax.swing.JLabel();
         keteranganLabel = new javax.swing.JLabel();
+        isiPanel = new javax.swing.JPanel();
+        formPanel = new javax.swing.JPanel();
+        dataDiriLabel = new javax.swing.JLabel();
+        nimLabel = new javax.swing.JLabel();
+        nimField = new javax.swing.JTextField();
+        namaLabel = new javax.swing.JLabel();
+        namaField = new javax.swing.JTextField();
+        jenisKelaminLabel = new javax.swing.JLabel();
+        jenisKelaminPanel = new javax.swing.JPanel();
+        lakiRadioButton = new javax.swing.JRadioButton();
+        perempuanRadioButton = new javax.swing.JRadioButton();
+        prodiLabel = new javax.swing.JLabel();
+        prodiComboBox = new javax.swing.JComboBox<>();
+        semesterLabel = new javax.swing.JLabel();
+        semesterSpinner = new javax.swing.JSpinner();
+        kontakLabel = new javax.swing.JLabel();
+        emailLabel = new javax.swing.JLabel();
+        emailField = new javax.swing.JTextField();
+        teleponLabel = new javax.swing.JLabel();
+        teleponField = new javax.swing.JTextField();
+        alamatLabel = new javax.swing.JLabel();
+        alamatScrollPane = new javax.swing.JScrollPane();
+        alamatTextArea = new javax.swing.JTextArea();
         tombolPanel = new javax.swing.JPanel();
         batalButton = new javax.swing.JButton();
         simpanButton = new javax.swing.JButton();
-        isiPanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        nimField = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        namaField = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        ttlField = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jenisKelaminComboBox = new javax.swing.JComboBox<>();
-        jLabel5 = new javax.swing.JLabel();
-        prodiComboBox = new javax.swing.JComboBox<>();
-        jLabel6 = new javax.swing.JLabel();
-        alamatTextArea = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
-        jLabel7 = new javax.swing.JLabel();
-        teleponField = new javax.swing.JTextField();
-        jLabel8 = new javax.swing.JLabel();
-        emailField = new javax.swing.JTextField();
-        jLabel9 = new javax.swing.JLabel();
-        semesterSpinner = new javax.swing.JSpinner();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Biodata Mahasiswa");
 
-        judulLabel.setText("FORM BIODATA MAHASISWA");
+        headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 20, 8, 20));
+        headerPanel.setLayout(new javax.swing.BoxLayout(headerPanel, javax.swing.BoxLayout.PAGE_AXIS));
+        judulLabel.setText("Form Biodata Mahasiswa");
         headerPanel.add(judulLabel);
 
-        keteranganLabel.setText("SILAHKAN ISI DATA DIRI ANDA");
+        keteranganLabel.setText("Silakan isi data diri Anda");
         headerPanel.add(keteranganLabel);
 
         getContentPane().add(headerPanel, java.awt.BorderLayout.PAGE_START);
 
-        tombolPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 16, 16));
-        tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
+        isiPanel.setLayout(new java.awt.BorderLayout());
+        formPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 8, 16));
+        formPanel.setLayout(new java.awt.GridBagLayout());
+        dataDiriLabel.setText("Data Diri");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 4, 4, 4);
+        formPanel.add(dataDiriLabel, gridBagConstraints);
 
+        nimLabel.setText("NPM");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(nimLabel, gridBagConstraints);
+
+        nimField.setColumns(20);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(nimField, gridBagConstraints);
+
+        namaLabel.setText("Nama");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(namaLabel, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(namaField, gridBagConstraints);
+
+        jenisKelaminLabel.setText("Jenis Kelamin");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(jenisKelaminLabel, gridBagConstraints);
+
+        jenisKelaminPanel.setLayout(new javax.swing.BoxLayout(jenisKelaminPanel, javax.swing.BoxLayout.LINE_AXIS));
+        jenisKelaminGroup.add(lakiRadioButton);
+        lakiRadioButton.setText("Laki-laki");
+        jenisKelaminPanel.add(lakiRadioButton);
+
+        jenisKelaminGroup.add(perempuanRadioButton);
+        perempuanRadioButton.setText("Perempuan");
+        jenisKelaminPanel.add(perempuanRadioButton);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(jenisKelaminPanel, gridBagConstraints);
+
+        prodiLabel.setText("Program Studi");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(prodiLabel, gridBagConstraints);
+
+        prodiComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Teknik Informatika", "Sistem Informasi", "Manajemen", "Akuntansi", "Ilmu Komunikasi" }));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(prodiComboBox, gridBagConstraints);
+
+        semesterLabel.setText("Semester");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(semesterLabel, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(semesterSpinner, gridBagConstraints);
+
+        kontakLabel.setText("Kontak");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 4, 4, 4);
+        formPanel.add(kontakLabel, gridBagConstraints);
+
+        emailLabel.setText("Email");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(emailLabel, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(emailField, gridBagConstraints);
+
+        teleponLabel.setText("Nomor HP");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(teleponLabel, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(teleponField, gridBagConstraints);
+
+        alamatLabel.setText("Alamat");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(alamatLabel, gridBagConstraints);
+
+        alamatTextArea.setColumns(20);
+        alamatTextArea.setRows(3);
+        alamatScrollPane.setViewportView(alamatTextArea);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 4);
+        formPanel.add(alamatScrollPane, gridBagConstraints);
+
+        isiPanel.add(formPanel, java.awt.BorderLayout.PAGE_START);
+
+        getContentPane().add(isiPanel, java.awt.BorderLayout.CENTER);
+
+        tombolPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 16, 20));
+        tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
         batalButton.setText("Batal");
         batalButton.addActionListener(this::batalButtonActionPerformed);
         tombolPanel.add(batalButton);
@@ -90,201 +271,52 @@ setLocationRelativeTo(null);
 
         getContentPane().add(tombolPanel, java.awt.BorderLayout.PAGE_END);
 
-        isiPanel.setLayout(new java.awt.GridBagLayout());
-
-        jLabel1.setLabelFor(nimField);
-        jLabel1.setText("NIM");
-        isiPanel.add(jLabel1, new java.awt.GridBagConstraints());
-
-        nimField.addActionListener(this::nimFieldActionPerformed);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(nimField, gridBagConstraints);
-
-        jLabel2.setLabelFor(namaField);
-        jLabel2.setText("Nama Lengkap");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        isiPanel.add(jLabel2, gridBagConstraints);
-
-        namaField.addActionListener(this::namaFieldActionPerformed);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(namaField, gridBagConstraints);
-
-        jLabel3.setLabelFor(ttlField);
-        jLabel3.setText("Tempat,Tanggal Lahir");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        isiPanel.add(jLabel3, gridBagConstraints);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(ttlField, gridBagConstraints);
-
-        jLabel4.setLabelFor(jenisKelaminComboBox);
-        jLabel4.setText("Jenis Kelamin");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        isiPanel.add(jLabel4, gridBagConstraints);
-
-        jenisKelaminComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Laki-laki", "Perempuan" }));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(jenisKelaminComboBox, gridBagConstraints);
-
-        jLabel5.setLabelFor(prodiComboBox);
-        jLabel5.setText("Program Studi");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        isiPanel.add(jLabel5, gridBagConstraints);
-
-        prodiComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Teknik Informatika", "Sistem Informasi", "Manajemen" }));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(prodiComboBox, gridBagConstraints);
-
-        jLabel6.setLabelFor(alamatTextArea);
-        jLabel6.setText("Alamat");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 5;
-        isiPanel.add(jLabel6, gridBagConstraints);
-
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(4);
-        alamatTextArea.setViewportView(jTextArea1);
-
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(alamatTextArea, gridBagConstraints);
-
-        jLabel7.setLabelFor(teleponField);
-        jLabel7.setText("Nomer Telepon");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
-        isiPanel.add(jLabel7, gridBagConstraints);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 6;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(teleponField, gridBagConstraints);
-
-        jLabel8.setLabelFor(emailField);
-        jLabel8.setText("Email");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 7;
-        isiPanel.add(jLabel8, gridBagConstraints);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 7;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(emailField, gridBagConstraints);
-
-        jLabel9.setLabelFor(semesterSpinner);
-        jLabel9.setText("Semester");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 8;
-        isiPanel.add(jLabel9, gridBagConstraints);
-
-        semesterSpinner.setModel(new javax.swing.SpinnerNumberModel(5, 1, 14, 1));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 8;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        isiPanel.add(semesterSpinner, gridBagConstraints);
-
-        getContentPane().add(isiPanel, java.awt.BorderLayout.CENTER);
-
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void nimFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nimFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_nimFieldActionPerformed
-
-    private void namaFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_namaFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_namaFieldActionPerformed
-
     private void batalButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_batalButtonActionPerformed
-    dispose();
+        dispose();
     }//GEN-LAST:event_batalButtonActionPerformed
 
     private void simpanButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_simpanButtonActionPerformed
-        // TODO add your handling code here:
-        javax.swing.JOptionPane.showMessageDialog(
-    this,
-    "Data mahasiswa berhasil disimpan!",
-    "Informasi",
-    javax.swing.JOptionPane.INFORMATION_MESSAGE
-);
+        javax.swing.JOptionPane.showMessageDialog(this, "Data mahasiswa berhasil disimpan!");
     }//GEN-LAST:event_simpanButtonActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
         com.formdev.flatlaf.FlatLightLaf.setup();
-       
-
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FormBiodata().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JScrollPane alamatTextArea;
+    private javax.swing.JLabel alamatLabel;
+    private javax.swing.JScrollPane alamatScrollPane;
+    private javax.swing.JTextArea alamatTextArea;
     private javax.swing.JButton batalButton;
+    private javax.swing.JLabel dataDiriLabel;
     private javax.swing.JTextField emailField;
+    private javax.swing.JLabel emailLabel;
+    private javax.swing.JPanel formPanel;
     private javax.swing.JPanel headerPanel;
     private javax.swing.JPanel isiPanel;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JComboBox<String> jenisKelaminComboBox;
+    private javax.swing.ButtonGroup jenisKelaminGroup;
+    private javax.swing.JLabel jenisKelaminLabel;
+    private javax.swing.JPanel jenisKelaminPanel;
     private javax.swing.JLabel judulLabel;
     private javax.swing.JLabel keteranganLabel;
+    private javax.swing.JLabel kontakLabel;
+    private javax.swing.JRadioButton lakiRadioButton;
     private javax.swing.JTextField namaField;
+    private javax.swing.JLabel namaLabel;
     private javax.swing.JTextField nimField;
+    private javax.swing.JLabel nimLabel;
+    private javax.swing.JRadioButton perempuanRadioButton;
     private javax.swing.JComboBox<String> prodiComboBox;
+    private javax.swing.JLabel prodiLabel;
+    private javax.swing.JLabel semesterLabel;
     private javax.swing.JSpinner semesterSpinner;
     private javax.swing.JButton simpanButton;
     private javax.swing.JTextField teleponField;
+    private javax.swing.JLabel teleponLabel;
     private javax.swing.JPanel tombolPanel;
-    private javax.swing.JTextField ttlField;
     // End of variables declaration//GEN-END:variables
 }
