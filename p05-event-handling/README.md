@@ -23,8 +23,12 @@ p05-event-handling/
 │           └── id/ac/uniska/pbo2/p05/
 │               ├── FormAnggotaPerpustakaan.java
 │               ├── FormAnggotaPerpustakaan.form
+│               ├── PengamatEvent.java / .form
+│               ├── KonversiSuhu.java / .form
+│               ├── KonverterSuhu.java
+│               ├── KalkulatorSederhana.java / .form
 │               └── P05EventHandling.java
-├── screenshots/
+├── dokumentasi/
 │   ├── form-anggota.png
 │   ├── events-tombol-daftar.png
 │   ├── dialog-ringkasan.png
@@ -39,7 +43,7 @@ Keterangan:
 - `FormAnggotaPerpustakaan.form`: desain antarmuka yang dibuat menggunakan NetBeans GUI Builder.
 - `P05EventHandling.java`: kelas utama proyek.
 - `pom.xml`: konfigurasi proyek Maven dan dependency.
-- `screenshots/`: folder dokumentasi visual hasil pengujian.
+- `dokumentasi/`: folder dokumentasi visual hasil pengujian.
 
 3. Komponen Form
 
@@ -50,7 +54,7 @@ Keterangan:
 | JTextField | `txtEmail` | Memasukkan email |
 | JTextField | `txtTelepon` | Memasukkan nomor telepon |
 | JButton | `btnDaftar` | Memvalidasi dan memproses pendaftaran |
-| JButton | `btnReset` | Tombol yang ditampilkan sebagai Batal |
+| JButton | `btnBatal` | Mengosongkan isian |
 | JButton | `btnRingkasan` | Menampilkan ringkasan data anggota |
 | JButton | `btnKeluar` | Meminta konfirmasi keluar |
 | JCheckBox | `chkSetuju` | Menyatakan persetujuan pendaftaran |
@@ -61,12 +65,12 @@ Keterangan:
 |---|---|---|
 | `chkSetuju` | `itemStateChanged` | Mengaktifkan tombol Daftar ketika checkbox dicentang dan menonaktifkannya ketika dilepas |
 | `btnDaftar` | `actionPerformed` | Memeriksa isian, memvalidasi NPM, dan menampilkan hasil pendaftaran |
-| `btnReset` | `actionPerformed` | Mengosongkan kolom dan mengembalikan fokus ke kolom NPM |
+| `btnBatal` | `actionPerformed` | Mengosongkan kolom dan mengembalikan fokus ke kolom NPM |
 | `btnRingkasan` | `actionPerformed` | Menampilkan ringkasan data anggota |
 | `btnKeluar` | `actionPerformed` | Meminta konfirmasi sebelum form ditutup |
 | JFrame | `windowClosing` | Meminta konfirmasi ketika pengguna menekan tombol X |
 
-Penghitung digit NPM menggunakan event `keyReleased` apabila handler tersebut telah ditambahkan pada `txtNpm`.
+Selain itu, `txtNpm` memakai event `keyReleased` untuk memperbarui jumlah digit NPM pada `lblDigit` (misalnya "8 dari 10 digit").
 
 5. Alur Program
 
@@ -114,21 +118,14 @@ Hasil akhir setiap pengujian perlu sesuai dengan perilaku program ketika dijalan
 
 7. Tabel Pengamatan Praktikum 2
 
-Praktikum 2 membahas pengamatan berbagai event pada aplikasi PengamatEvent, seperti `windowOpened`, `actionPerformed`, `mouseEntered`, `mouseExited`, `itemStateChanged`, `keyTyped`, `focusGained`, dan `focusLost`.
-
-Tabel pengamatan harus dilengkapi berdasarkan tindakan pengguna dan log event yang benar-benar muncul ketika aplikasi dijalankan.
-
-| Tindakan | Event yang diamati | Hasil pengamatan |
+| No | Tindakan | Event yang tercatat |
 |---|---|---|
-| Jendela dibuka | `windowOpened` | Diisi berdasarkan log aktual |
-| Kursor masuk ke tombol | `mouseEntered` | Diisi berdasarkan log aktual |
-| Kursor keluar dari tombol | `mouseExited` | Diisi berdasarkan log aktual |
-| Tombol diklik | `actionPerformed` | Diisi berdasarkan log aktual |
-| Checkbox diubah | `itemStateChanged` | Diisi berdasarkan log aktual |
-| Combo box diubah | `itemStateChanged` | Diisi berdasarkan log aktual |
-| Kolom mendapat fokus | `focusGained` | Diisi berdasarkan log aktual |
-| Kolom kehilangan fokus | `focusLost` | Diisi berdasarkan log aktual |
-| Pengguna mengetik karakter | `keyTyped` | Diisi berdasarkan log aktual |
+| 1 | Arahkan kursor ke tombol, lalu jauhkan | MouseEvent: kursor masuk ke tombol, lalu kursor keluar dari tombol |
+| 2 | Klik tombol Klik saya | MouseEvent masuk, ActionEvent: tombol diklik, lalu MouseEvent keluar saat kursor dijauhkan |
+| 3 | Centang lalu hapus centang Aktifkan fitur | ItemEvent: kotak dicentang, lalu ItemEvent: centang dihapus |
+| 4 | Ganti pilihan dari Pagi menjadi Malam | Satu ItemEvent: memilih Malam |
+| 5 | Klik isian, lalu ketik "abc" | FocusEvent: isian mendapat fokus, lalu KeyEvent untuk huruf a, b, dan c |
+| 6 | Klik tombol setelah mengetik di isian | MouseEvent masuk, FocusEvent: isian kehilangan fokus, lalu ActionEvent: tombol diklik |
 
 8. Jawaban Eksperimen Praktikum 3
 

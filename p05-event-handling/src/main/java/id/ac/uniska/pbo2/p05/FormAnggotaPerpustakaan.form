@@ -51,6 +51,7 @@
                               <Component id="lblJudul" pref="158" max="32767" attributes="0"/>
                               <Component id="txtNama" max="32767" attributes="0"/>
                               <Component id="txtNpm" max="32767" attributes="0"/>
+                              <Component id="lblDigit" alignment="0" max="32767" attributes="0"/>
                               <Component id="txtEmail" max="32767" attributes="0"/>
                               <Component id="txtTelepon" max="32767" attributes="0"/>
                           </Group>
@@ -77,6 +78,8 @@
                   <Component id="lblNpm" min="-2" max="-2" attributes="0"/>
                   <Component id="txtNpm" min="-2" max="-2" attributes="0"/>
               </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="lblDigit" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="lblEmail" min="-2" max="-2" attributes="0"/>
@@ -120,6 +123,9 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtNpm">
+      <Events>
+        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNpmKeyReleased"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="lblEmail">
       <Properties>
@@ -168,12 +174,17 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnKeluarActionPerformed"/>
       </Events>
     </Component>
+    <Component class="javax.swing.JLabel" name="lblDigit">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="0 dari 10 digit"/>
+      </Properties>
+    </Component>
     <Component class="javax.swing.JCheckBox" name="chkSetuju">
       <Properties>
         <Property name="text" type="java.lang.String" value="Saya menyetujui persyaratan pendaftaran"/>
       </Properties>
       <Events>
-        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="chkSetujuStateChanged"/>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="chkSetujuItemStateChanged"/>
       </Events>
     </Component>
   </SubComponents>

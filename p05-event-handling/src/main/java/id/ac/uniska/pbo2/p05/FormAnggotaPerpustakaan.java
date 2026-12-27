@@ -33,6 +33,7 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
         txtNama = new javax.swing.JTextField();
         lblNpm = new javax.swing.JLabel();
         txtNpm = new javax.swing.JTextField();
+        lblDigit = new javax.swing.JLabel();
         lblEmail = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
         lblTelepon = new javax.swing.JLabel();
@@ -56,6 +57,14 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
 
         lblNpm.setText("NPM");
 
+        txtNpm.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtNpmKeyReleased(evt);
+            }
+        });
+
+        lblDigit.setText("0 dari 10 digit");
+
         lblEmail.setText("Email");
 
         lblTelepon.setText("Nomer Telepon");
@@ -74,7 +83,7 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
         btnKeluar.addActionListener(this::btnKeluarActionPerformed);
 
         chkSetuju.setText("Saya menyetujui persyaratan pendaftaran");
-        chkSetuju.addChangeListener(this::chkSetujuStateChanged);
+        chkSetuju.addItemListener(this::chkSetujuItemStateChanged);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -103,6 +112,7 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
                                 .addComponent(lblJudul, javax.swing.GroupLayout.DEFAULT_SIZE, 158, Short.MAX_VALUE)
                                 .addComponent(txtNama)
                                 .addComponent(txtNpm)
+                                .addComponent(lblDigit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(txtEmail)
                                 .addComponent(txtTelepon)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
@@ -121,6 +131,8 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblNpm)
                     .addComponent(txtNpm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblDigit)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblEmail)
@@ -188,6 +200,7 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
     txtNpm.setText("");
     txtEmail.setText("");
     txtTelepon.setText("");
+    lblDigit.setText("0 dari 10 digit");
 
     txtNpm.requestFocusInWindow();
     }//GEN-LAST:event_btnBatalActionPerformed
@@ -221,9 +234,13 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
     }
     }//GEN-LAST:event_btnKeluarActionPerformed
 
-    private void chkSetujuStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkSetujuStateChanged
+    private void chkSetujuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_chkSetujuItemStateChanged
     btnDaftar.setEnabled(chkSetuju.isSelected());
-    }//GEN-LAST:event_chkSetujuStateChanged
+    }//GEN-LAST:event_chkSetujuItemStateChanged
+
+    private void txtNpmKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNpmKeyReleased
+        lblDigit.setText(txtNpm.getText().length() + " dari 10 digit");
+    }//GEN-LAST:event_txtNpmKeyReleased
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
     int pilihan = javax.swing.JOptionPane.showConfirmDialog(
@@ -270,6 +287,7 @@ if (pilihan == javax.swing.JOptionPane.YES_OPTION) {
     private javax.swing.JButton btnKeluar;
     private javax.swing.JButton btnRingkasan;
     private javax.swing.JCheckBox chkSetuju;
+    private javax.swing.JLabel lblDigit;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblNama;
