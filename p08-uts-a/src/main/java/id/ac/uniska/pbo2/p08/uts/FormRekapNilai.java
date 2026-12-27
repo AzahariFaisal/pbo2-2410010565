@@ -25,7 +25,7 @@ public class FormRekapNilai extends javax.swing.JFrame {
     
     
     
-private Double bacaNilai(javax.swing.JTextField field, String namaKolom) {
+private Integer bacaNilai(javax.swing.JTextField field, String namaKolom) {
     String teks = field.getText().trim();
 
     if (teks.isEmpty()) {
@@ -39,14 +39,14 @@ private Double bacaNilai(javax.swing.JTextField field, String namaKolom) {
         return null;
     }
 
-    double nilai;
+    int nilai;
 
     try {
-        nilai = Double.parseDouble(teks);
+        nilai = Integer.parseInt(teks);
     } catch (NumberFormatException e) {
         JOptionPane.showMessageDialog(
             this,
-            namaKolom + " harus berupa angka!",
+            namaKolom + " harus berupa bilangan bulat!",
             "Validasi Input",
             JOptionPane.WARNING_MESSAGE
         );
@@ -55,7 +55,7 @@ private Double bacaNilai(javax.swing.JTextField field, String namaKolom) {
         return null;
     }
 
-    if (!Double.isFinite(nilai) || nilai < 0 || nilai > 100) {
+    if (nilai < 0 || nilai > 100) {
         JOptionPane.showMessageDialog(
             this,
             namaKolom + " harus berupa angka antara 0 sampai 100!",
@@ -125,19 +125,26 @@ private void tambahData() {
         return;
     }
 
+    if (!npm.matches("\\d{10}")) {
+        JOptionPane.showMessageDialog(this, "NPM harus 10 digit angka!");
+        txtNpm.requestFocusInWindow();
+        txtNpm.selectAll();
+        return;
+    }
+
     if (nama.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Nama wajib diisi!");
         txtNama.requestFocusInWindow();
         return;
     }
 
-    Double tugas = bacaNilai(txtTugas, "Nilai Tugas");
+    Integer tugas = bacaNilai(txtTugas, "Nilai Tugas");
     if (tugas == null) return;
 
-    Double uts = bacaNilai(txtUts, "Nilai UTS");
+    Integer uts = bacaNilai(txtUts, "Nilai UTS");
     if (uts == null) return;
 
-    Double uas = bacaNilai(txtUas, "Nilai UAS");
+    Integer uas = bacaNilai(txtUas, "Nilai UAS");
     if (uas == null) return;
 
     for (int i = 0; i < model.getRowCount(); i++) {
@@ -152,14 +159,7 @@ private void tambahData() {
     model.tambahData(
         new NilaiMahasiswa(npm, nama, tugas, uts, uas)
     );
-    model.tambahData(
-    new NilaiMahasiswa(npm, nama, tugas, uts, uas)
-);
-
-updateRekap();
-
-resetForm();
-
+    updateRekap();
     resetForm();
 
     JOptionPane.showMessageDialog(this, "Data berhasil ditambahkan!");
@@ -214,19 +214,26 @@ private void ubahData() {
         return;
     }
 
+    if (!npm.matches("\\d{10}")) {
+        JOptionPane.showMessageDialog(this, "NPM harus 10 digit angka!");
+        txtNpm.requestFocusInWindow();
+        txtNpm.selectAll();
+        return;
+    }
+
     if (nama.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Nama wajib diisi!");
         txtNama.requestFocusInWindow();
         return;
     }
 
-    Double tugas = bacaNilai(txtTugas, "Nilai Tugas");
+    Integer tugas = bacaNilai(txtTugas, "Nilai Tugas");
     if (tugas == null) return;
 
-    Double uts = bacaNilai(txtUts, "Nilai UTS");
+    Integer uts = bacaNilai(txtUts, "Nilai UTS");
     if (uts == null) return;
 
-    Double uas = bacaNilai(txtUas, "Nilai UAS");
+    Integer uas = bacaNilai(txtUas, "Nilai UAS");
     if (uas == null) return;
 
     int barisModel = tblNilai.convertRowIndexToModel(baris);
@@ -249,15 +256,7 @@ private void ubahData() {
         barisModel,
         new NilaiMahasiswa(npm, nama, tugas, uts, uas)
     );
-    
-    model.ubahData(
-    barisModel,
-    new NilaiMahasiswa(npm, nama, tugas, uts, uas)
-);
-
-updateRekap();
-resetForm();
-
+    updateRekap();
     resetForm();
 
     JOptionPane.showMessageDialog(
@@ -269,12 +268,13 @@ resetForm();
     public FormRekapNilai() {
         initComponents();
         tblNilai.setModel(model);
+        getRootPane().setDefaultButton(btnTambah);
 
-model.tambahData(new NilaiMahasiswa("001", "Andi", 80, 85, 90));
-model.tambahData(new NilaiMahasiswa("002", "Budi", 75, 80, 85));
-model.tambahData(new NilaiMahasiswa("003", "Citra", 90, 90, 95));
-model.tambahData(new NilaiMahasiswa("004", "Dina", 70, 75, 80));
-model.tambahData(new NilaiMahasiswa("005", "Eko", 85, 80, 90));
+model.tambahData(new NilaiMahasiswa("2410010001", "Andi", 80, 85, 90));
+model.tambahData(new NilaiMahasiswa("2410010002", "Budi", 75, 80, 85));
+model.tambahData(new NilaiMahasiswa("2410010003", "Citra", 90, 90, 95));
+model.tambahData(new NilaiMahasiswa("2410010004", "Dina", 70, 75, 80));
+model.tambahData(new NilaiMahasiswa("2410010005", "Eko", 85, 80, 90));
 updateRekap();
     }
 
@@ -313,10 +313,6 @@ updateRekap();
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         lblJudul.setText("REKAP NILAI MAHASISWA");
-
-        txtNama.addActionListener(this::txtNamaActionPerformed);
-
-        txtUts.addActionListener(this::txtUtsActionPerformed);
 
         btnTambah.setText("Tambah");
         btnTambah.addActionListener(this::btnTambahActionPerformed);
@@ -489,20 +485,12 @@ if (baris >= 0) {
 
     txtNpm.setText(m.getNpm());
     txtNama.setText(m.getNama());
-    txtTugas.setText(String.valueOf(m.getTugas()));
-    txtUts.setText(String.valueOf(m.getUts()));
-    txtUas.setText(String.valueOf(m.getUas()));
+    txtTugas.setText(String.valueOf((int) m.getTugas()));
+    txtUts.setText(String.valueOf((int) m.getUts()));
+    txtUas.setText(String.valueOf((int) m.getUas()));
 }
 
     }//GEN-LAST:event_tblNilaiMouseClicked
-
-    private void txtNamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtNamaActionPerformed
-
-    private void txtUtsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUtsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtUtsActionPerformed
 
     /**
      * @param args the command line arguments
